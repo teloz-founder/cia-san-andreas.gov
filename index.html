@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIA – San Andreas | Central Intelligence Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-400: #999999;
+    --gray-600: #555555;
+    --border: #cccccc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--white); color: var(--black); font-size: 16px; line-height: 1.6; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--black);
+    color: var(--white);
+    padding: 6px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 12px;
+    font-family: 'Roboto Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .topbar a { color: var(--white); text-decoration: none; margin-left: 20px; opacity: 0.7; transition: opacity 0.15s; }
+  .topbar a:hover { opacity: 1; }
+
+  /* HEADER */
+  .header { background: var(--white); border-bottom: 3px solid var(--black); padding: 0 24px; }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; padding: 16px 0;
+  }
+  .logo-area { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--black); }
+  .logo-seal { width: 80px; height: 80px; }
+  .logo-text h1 { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; }
+  .logo-text p { font-size: 11px; color: var(--gray-600); letter-spacing: 2px; text-transform: uppercase; font-family: 'Roboto Mono', monospace; }
+  nav { display: flex; gap: 0; align-items: stretch; }
+  nav a {
+    display: flex; align-items: center; padding: 0 20px;
+    font-size: 14px; font-weight: 600; color: var(--black); text-decoration: none;
+    letter-spacing: 0.3px; border-left: 1px solid var(--gray-200); transition: background 0.15s; min-height: 50px;
+  }
+  nav a:hover { background: var(--gray-100); }
+  nav a.btn-platform {
+    background: var(--black); color: var(--white); margin-left: 12px; border-left: none;
+    letter-spacing: 1px; font-family: 'Roboto Mono', monospace; font-size: 12px;
+  }
+  nav a.btn-platform:hover { background: #333; }
+
+  /* HERO */
+  .hero { position: relative; background: var(--black); color: var(--white); overflow: hidden; min-height: 500px; display: flex; align-items: center; }
+  .hero-flag {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 400'%3E%3Crect width='760' height='400' fill='%23fff'/%3E%3Crect y='0' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='30.77' width='760' height='30.77' fill='%23888'/%3E%3Crect y='61.54' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='92.31' width='760' height='30.77' fill='%23888'/%3E%3Crect y='123.08' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='153.85' width='760' height='30.77' fill='%23888'/%3E%3Crect y='184.62' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='215.38' width='760' height='30.77' fill='%23888'/%3E%3Crect y='246.15' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='276.92' width='760' height='30.77' fill='%23888'/%3E%3Crect y='307.69' width='760' height='30.77' fill='%23fff'/%3E%3Crect y='338.46' width='760' height='30.77' fill='%23888'/%3E%3Crect y='369.23' width='760' height='30.77' fill='%23fff'/%3E%3Crect width='304' height='215.38' fill='%23333'/%3E%3C/svg%3E");
+    background-size: cover; background-position: center;
+  }
+  .hero-inner {
+    position: relative; max-width: 1200px; margin: 0 auto;
+    padding: 80px 24px; display: grid; grid-template-columns: 1fr 360px; gap: 60px; align-items: center; width: 100%;
+  }
+  .hero-tag { font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #999; margin-bottom: 16px; border-left: 3px solid #555; padding-left: 12px; }
+  .hero h2 { font-family: 'Source Serif 4', serif; font-size: 52px; font-weight: 300; line-height: 1.1; margin-bottom: 24px; }
+  .hero h2 strong { font-weight: 700; }
+  .hero p { font-size: 17px; color: #ccc; line-height: 1.7; margin-bottom: 32px; max-width: 520px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { display: inline-block; background: var(--white); color: var(--black); padding: 12px 28px; font-weight: 700; font-size: 13px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { display: inline-block; background: transparent; color: var(--white); padding: 12px 28px; font-weight: 600; font-size: 13px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border: 1px solid #555; transition: border-color 0.2s; }
+  .btn-secondary:hover { border-color: #999; }
+  .hero-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); padding: 32px; }
+  .hero-card h3 { font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #888; margin-bottom: 20px; }
+  .status-list { list-style: none; }
+  .status-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #ccc; }
+  .status-list li:last-child { border-bottom: none; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white); display: inline-block; margin-right: 8px; }
+  .status-label { font-family: 'Roboto Mono', monospace; font-size: 10px; color: #888; padding: 2px 6px; border: 1px solid #444; }
+
+  /* COMMON */
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 12px; }
+  .section-title { font-family: 'Source Serif 4', serif; font-size: 38px; font-weight: 700; margin-bottom: 16px; line-height: 1.15; }
+  .section-lead { font-size: 17px; color: var(--gray-600); max-width: 640px; line-height: 1.7; margin-bottom: 48px; }
+  .learn-more { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--black); text-decoration: none; border-bottom: 2px solid var(--black); padding-bottom: 2px; }
+
+  /* STATS */
+  .stats-bar { background: var(--black); color: var(--white); padding: 40px 24px; }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { text-align: center; padding: 20px; border-right: 1px solid #333; }
+  .stat:last-child { border-right: none; }
+  .stat-number { font-family: 'Source Serif 4', serif; font-size: 42px; font-weight: 700; display: block; }
+  .stat-label { font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-top: 6px; display: block; }
+
+  /* MISSION */
+  .mission { background: var(--gray-100); }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .mission-main { padding-right: 60px; border-right: 1px solid var(--border); }
+  .mission-side { padding-left: 60px; }
+  .mission-side p { font-size: 15px; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; }
+
+  /* DIVISIONS */
+  .divisions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--gray-200); }
+  .division-card { background: var(--white); padding: 40px 36px; border-top: 4px solid var(--black); }
+  .division-code { font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--gray-400); text-transform: uppercase; margin-bottom: 16px; }
+  .division-card h3 { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .division-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 24px; }
+  .division-roles { list-style: none; border-top: 1px solid var(--gray-200); padding-top: 16px; }
+  .division-roles li { font-size: 13px; color: var(--gray-600); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
+  .division-roles li::before { content: ''; width: 4px; height: 4px; background: var(--black); border-radius: 50%; flex-shrink: 0; }
+
+  /* CAREERS */
+  .careers { background: var(--black); color: var(--white); }
+  .careers .section-title { color: var(--white); }
+  .careers .section-tag { color: #555; }
+  .careers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .careers-left p { font-size: 16px; color: #aaa; line-height: 1.7; margin-bottom: 24px; }
+  .req-list { list-style: none; }
+  .req-list li { padding: 14px 0; border-bottom: 1px solid #222; font-size: 14px; color: #ccc; display: flex; align-items: flex-start; gap: 12px; }
+  .req-num { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #555; min-width: 24px; padding-top: 2px; }
+  .careers-card { background: #111; border: 1px solid #333; padding: 40px; }
+  .careers-card h3 { font-family: 'Source Serif 4', serif; font-size: 24px; margin-bottom: 16px; }
+  .careers-card p { font-size: 14px; color: #aaa; line-height: 1.7; margin-bottom: 28px; }
+  .process-steps { list-style: none; margin-bottom: 32px; }
+  .process-steps li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #222; font-size: 13px; color: #ccc; align-items: flex-start; }
+  .step-num { font-family: 'Roboto Mono', monospace; font-size: 10px; color: #555; padding-top: 3px; min-width: 20px; }
+  .btn-contact { display: block; background: var(--white); color: var(--black); padding: 14px 28px; font-weight: 700; font-size: 13px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; text-align: center; transition: opacity 0.2s; cursor: pointer; border: none; width: 100%; }
+  .btn-contact:hover { opacity: 0.85; }
+
+  /* NEWS */
+  .news-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .news-header .section-lead { margin-bottom: 0; }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2px; background: var(--gray-200); margin-bottom: 40px; }
+  .news-card { background: var(--white); padding: 32px; cursor: pointer; transition: background 0.15s; }
+  .news-card:hover { background: var(--gray-100); }
+  .news-card.featured { background: var(--black); color: var(--white); }
+  .news-card.featured:hover { background: #111; }
+  .news-date { font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--gray-400); text-transform: uppercase; margin-bottom: 12px; }
+  .news-card.featured .news-date { color: #666; }
+  .news-card h3 { font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+  .news-card.small h3 { font-size: 16px; }
+  .news-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+  .news-card.featured p { color: #aaa; }
+  .news-tag { display: inline-block; font-family: 'Roboto Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; border: 1px solid #ccc; padding: 2px 8px; margin-bottom: 12px; color: var(--gray-600); }
+  .news-card.featured .news-tag { border-color: #444; color: #888; }
+  .news-admin { background: var(--gray-100); border: 2px dashed var(--border); padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .news-admin p { font-size: 14px; color: var(--gray-600); }
+  .news-admin strong { color: var(--black); }
+  .btn-admin { display: inline-block; background: var(--black); color: var(--white); padding: 10px 24px; font-weight: 700; font-size: 12px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border: none; cursor: pointer; }
+
+  /* LEGACY */
+  .legacy { background: var(--gray-100); }
+  .legacy-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .legacy-visual { background: var(--black); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; margin-right: 60px; }
+  .legacy-text h2 { font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 300; line-height: 1.2; margin-bottom: 20px; }
+  .legacy-text h2 strong { font-weight: 700; }
+  .legacy-text p { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 16px; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: var(--white); padding: 20px 24px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-family: 'Roboto Mono', monospace; font-size: 11px; color: #444; letter-spacing: 1px; }
+  footer p span { color: #2a2a2a; margin: 0 8px; }
+
+  /* MODALS */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: var(--white); max-width: 680px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 48px; position: relative; }
+  .modal-close { position: absolute; top: 16px; right: 20px; font-size: 24px; cursor: pointer; background: none; border: none; font-family: 'Source Serif 4', serif; color: var(--gray-400); line-height: 1; }
+  .modal-close:hover { color: var(--black); }
+  .modal h2 { font-family: 'Source Serif 4', serif; font-size: 26px; margin-bottom: 8px; }
+  .modal-meta { font-family: 'Roboto Mono', monospace; font-size: 11px; color: var(--gray-400); letter-spacing: 2px; margin-bottom: 24px; }
+  .modal-body { font-size: 15px; color: var(--gray-600); line-height: 1.8; }
+  .modal-body p { margin-bottom: 16px; }
+
+  /* CONTACT MODAL */
+  .contact-block { background: var(--black); color: var(--white); padding: 28px 32px; margin: 24px 0; display: flex; align-items: center; gap: 20px; }
+  .contact-block .cb-icon { font-size: 30px; }
+  .contact-block h4 { font-family: 'Source Serif 4', serif; font-size: 18px; margin-bottom: 4px; }
+  .contact-block .cb-handle { font-family: 'Roboto Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .contact-block p { font-size: 13px; color: #aaa; }
+
+  /* ADMIN FORM */
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-600); margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; border: 1px solid var(--border); padding: 10px 14px; font-family: 'Source Sans 3', sans-serif; font-size: 14px; outline: none; background: var(--white); }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--black); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit { background: var(--black); color: var(--white); border: none; padding: 12px 32px; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; width: 100%; transition: opacity 0.2s; }
+  .btn-submit:hover { opacity: 0.85; }
+  #publishMsg { display: none; background: var(--black); color: var(--white); padding: 12px 20px; font-family: 'Roboto Mono', monospace; font-size: 12px; margin-top: 12px; letter-spacing: 1px; }
+  #adminError { display: none; color: #900; font-size: 13px; margin-top: 10px; font-family: 'Roboto Mono', monospace; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .mission-grid, .careers-grid, .legacy-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .mission-main { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 40px; margin-bottom: 40px; }
+    .mission-side { padding-left: 0; }
+    .divisions-grid, .news-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .hero h2 { font-size: 36px; }
+    nav a { padding: 0 12px; font-size: 13px; }
+    .legacy-visual { margin-right: 0; margin-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="#mission">Nuestra Agencia</a>
+  <a href="#divisions">Divisiones</a>
+  <a href="#careers">Postular</a>
+  <a href="#news">Noticias</a>
+  <a href="platform.html">Acceso Agentes</a>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo-area">
+      <svg class="logo-seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#000" stroke-width="2"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#000" stroke-width="1"/>
+        <circle cx="50" cy="50" r="20" fill="none" stroke="#000" stroke-width="1"/>
+        <text x="50" y="14" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="5.5" fill="#000" letter-spacing="2">CENTRAL INTELLIGENCE AGENCY</text>
+        <text x="50" y="88" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="5" fill="#000" letter-spacing="1.5">SAN ANDREAS · EST. 1947</text>
+        <text x="50" y="55" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="18" font-weight="700" fill="#000">CIA</text>
+        <text x="50" y="67" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="5" fill="#000" letter-spacing="2">SAN ANDREAS</text>
+        <text x="22" y="51" text-anchor="middle" font-size="6" fill="#000">★</text>
+        <text x="78" y="51" text-anchor="middle" font-size="6" fill="#000">★</text>
+        <text x="50" y="36" text-anchor="middle" font-size="5" fill="#000">★</text>
+      </svg>
+      <div class="logo-text">
+        <h1>Central Intelligence Agency</h1>
+        <p>San Andreas · Agencia Federal de Inteligencia</p>
+      </div>
+    </a>
+    <nav>
+      <a href="#mission">Nuestra Agencia</a>
+      <a href="#divisions">Divisiones</a>
+      <a href="#careers">Postular</a>
+      <a href="#news">Noticias</a>
+      <a href="platform.html" class="btn-platform">⬛ PLATFORM</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-flag"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">CIA – San Andreas · Primera línea de defensa nacional</div>
+      <h2>Somos la primera <strong>línea de defensa</strong> de San Andreas</h2>
+      <p>La CIA de San Andreas recopila y analiza inteligencia extranjera, coordina operaciones encubiertas y asesora a los líderes del Estado para mantener la seguridad nacional del territorio.</p>
+      <div class="hero-ctas">
+        <a href="#mission" class="btn-primary">Conoce la Agencia</a>
+        <a href="#careers" class="btn-secondary">Postular</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Estado Operativo</h3>
+      <ul class="status-list">
+        <li><span><span class="status-dot"></span>Inteligencia Exterior</span><span class="status-label">ACTIVO</span></li>
+        <li><span><span class="status-dot"></span>Operaciones Encubiertas</span><span class="status-label">EN CURSO</span></li>
+        <li><span><span class="status-dot"></span>Análisis de Amenazas</span><span class="status-label">NIVEL 3</span></li>
+        <li><span><span class="status-dot"></span>Red de Agentes</span><span class="status-label">OPERATIVA</span></li>
+        <li><span><span class="status-dot"></span>Enlace Con Gobierno</span><span class="status-label">ACTIVO</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-number">3</span><span class="stat-label">Divisiones Activas</span></div>
+    <div class="stat"><span class="stat-number">24/7</span><span class="stat-label">Vigilancia Operativa</span></div>
+    <div class="stat"><span class="stat-number">1947</span><span class="stat-label">Año de Fundación</span></div>
+    <div class="stat"><span class="stat-number">∞</span><span class="stat-label">Compromiso con SA</span></div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="section-inner">
+    <div class="mission-grid">
+      <div class="mission-main">
+        <div class="section-tag">Nuestra Agencia</div>
+        <h2 class="section-title">Protegemos San Andreas desde las sombras</h2>
+        <p class="section-lead">Proporcionamos a los líderes del Estado la inteligencia que necesitan para mantener seguro nuestro territorio. Como la agencia de inteligencia más importante de San Andreas, nuestro trabajo es vital para la seguridad nacional.</p>
+        <a href="#divisions" class="learn-more">Conocer las divisiones →</a>
+      </div>
+      <div class="mission-side">
+        <p>Recopilamos y analizamos inteligencia extranjera y realizamos acciones encubiertas. Los responsables de las políticas del Estado, incluido el Gobernador de San Andreas, toman decisiones basadas en la información que proporcionamos.</p>
+        <p>Nuestra misión abarca desde la vigilancia de rutas estratégicas hasta la infiltración en redes criminales, pasando por el análisis de inteligencia geopolítica dentro del servidor Seoul-RP.</p>
+        <p>Operamos con discreción absoluta. Nuestras acciones no son públicas. Nuestros resultados sí lo son.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section id="divisions">
+  <div class="section-inner">
+    <div class="section-tag">Estructura Organizacional</div>
+    <h2 class="section-title">Divisiones de la Agencia</h2>
+    <p class="section-lead">La CIA de San Andreas opera a través de tres directivas interdependientes, cada una con jurisdicción y funciones específicas dentro del territorio.</p>
+    <div class="divisions-grid">
+
+      <div class="division-card">
+        <div class="division-code">DIV-01 · Análisis e Inteligencia</div>
+        <h3>Directorate of Intelligence</h3>
+        <p>El núcleo analítico de la agencia. Recopilamos inteligencia sobre organizaciones, facciones políticas y movimientos de poder dentro de San Andreas. Operamos bajo cobertura, obteniendo información vital a través de fuentes humanas y técnicas.</p>
+        <ul class="division-roles">
+          <li>Análisis de inteligencia de campo (HUMINT)</li>
+          <li>Operaciones encubiertas y de infiltración</li>
+          <li>Contrainteligencia y contraespionaje</li>
+          <li>Relaciones con el Gobierno del Estado</li>
+          <li>Gestión de activos y redes de contactos</li>
+        </ul>
+      </div>
+
+      <div class="division-card">
+        <div class="division-code">DIV-02 · Control de Rutas</div>
+        <h3>Directorate of Operations</h3>
+        <p>La división de operaciones de campo y control territorial. Asegura rutas estratégicas, monitorea el flujo de personas y vehículos, y actúa como brazo operativo visible de la agencia. Presencia física, poder de disuasión y respuesta táctica.</p>
+        <ul class="division-roles">
+          <li>Patrullaje de rutas estratégicas de SA</li>
+          <li>Control de puntos de revisión y checkpoints</li>
+          <li>Respuesta táctica de alta velocidad</li>
+          <li>Coordinación con autoridades locales</li>
+          <li>Seguridad de perímetro en operaciones CIA</li>
+        </ul>
+      </div>
+
+      <div class="division-card">
+        <div class="division-code">DIV-03 · Operaciones Especiales</div>
+        <h3>Directorate of Support</h3>
+        <p>La división de soporte y operaciones no convencionales. Mantenimiento de activos, logística de campo, inteligencia de fuentes abiertas y operaciones en zonas de influencia periférica donde la presencia directa no es viable.</p>
+        <ul class="division-roles">
+          <li>Inteligencia de fuentes abiertas (OSINT)</li>
+          <li>Operaciones en zonas de baja cobertura</li>
+          <li>Redes de información y contactos civiles</li>
+          <li>Apoyo logístico y encubrimiento</li>
+          <li>Gestión de activos no declarados</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+  <div class="section-inner">
+    <div class="section-tag">Recursos Humanos · Reclutamiento</div>
+    <h2 class="section-title">Una carrera en la CIA es diferente a cualquier otra</h2>
+    <div class="careers-grid">
+      <div class="careers-left">
+        <p>Buscamos personas de todos los orígenes y perfiles para llevar a cabo la misión de la Nación en San Andreas. Si tienes lo necesario, queremos que formes parte de nosotros.</p>
+        <p style="color:#666;font-size:14px;margin-bottom:28px;">Rol activo en el servidor Seoul-RP. Proceso de selección riguroso.</p>
+        <h3 style="font-family:'Source Serif 4',serif;font-size:20px;margin-bottom:20px;color:white;">Requisitos del Candidato</h3>
+        <ul class="req-list">
+          <li><span class="req-num">01</span>Ser miembro activo del servidor Seoul-RP</li>
+          <li><span class="req-num">02</span>Conocimiento básico del lore y universo de San Andreas</li>
+          <li><span class="req-num">03</span>Disponibilidad para operaciones coordinadas</li>
+          <li><span class="req-num">04</span>Capacidad de mantener confidencialidad operativa</li>
+          <li><span class="req-num">05</span>Trabajo en equipo y comunicación efectiva</li>
+          <li><span class="req-num">06</span>Sin antecedentes de incumplimiento de rol</li>
+        </ul>
+      </div>
+      <div class="careers-card">
+        <h3>Proceso de Ingreso</h3>
+        <p>El proceso de selección consta de varias etapas para identificar a los candidatos más capaces y comprometidos con la misión de la agencia.</p>
+        <ol class="process-steps">
+          <li><span class="step-num">01.</span>Contactar al Director de la Agencia vía Discord</li>
+          <li><span class="step-num">02.</span>Revisión de perfil por el Directorio</li>
+          <li><span class="step-num">03.</span>Entrevista de orientación (en-rol o voz)</li>
+          <li><span class="step-num">04.</span>Período de prueba operativa (72 horas)</li>
+          <li><span class="step-num">05.</span>Asignación de división y nivel de clearance</li>
+          <li><span class="step-num">06.</span>Acceso a la plataforma interna de agentes</li>
+        </ol>
+        <button class="btn-contact" onclick="openContactModal()">Contactar al Director →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="news-header">
+      <div>
+        <div class="section-tag">Comunicados Oficiales</div>
+        <h2 class="section-title">Noticias y Reportes</h2>
+        <p class="section-lead">Actualizaciones del sistema, reportes de campo y comunicados de la agencia.</p>
+      </div>
+      <button class="btn-admin" onclick="openAdminModal()">+ Publicar Artículo</button>
+    </div>
+
+    <div class="news-grid" id="newsGrid">
+      <div class="news-card featured" onclick="openArticle(0)">
+        <div class="news-tag">COMUNICADO OFICIAL</div>
+        <div class="news-date">31 MAR 2025 · CIA-SA</div>
+        <h3>La CIA de San Andreas declara operatividad total en el servidor Seoul-RP</h3>
+        <p>La Agencia Central de Inteligencia ha completado su estructura organizacional y declara plena capacidad operativa. Las tres directivas están activas y coordinadas.</p>
+      </div>
+      <div class="news-card small" onclick="openArticle(1)">
+        <div class="news-tag">OPERACIONES</div>
+        <div class="news-date">28 MAR 2025 · DO</div>
+        <h3>Directorate of Operations establece puntos de control en corredores norte</h3>
+        <p>Tres nuevos checkpoints establecidos en rutas estratégicas de Blaine County en respuesta a informes de inteligencia.</p>
+      </div>
+      <div class="news-card small" onclick="openArticle(2)">
+        <div class="news-tag">INTELIGENCIA</div>
+        <div class="news-date">25 MAR 2025 · DI</div>
+        <h3>DI reporta incremento de actividad no identificada en zonas rurales</h3>
+        <p>Análisis recientes detectan movimiento inusual en Blaine County. Alerta preventiva nivel 2 activada.</p>
+      </div>
+    </div>
+
+    <div class="news-admin">
+      <div>
+        <p><strong>Panel de Publicación</strong> — Publica un nuevo artículo directamente en el feed oficial de la agencia.</p>
+        <p>Acceso restringido a personal autorizado.</p>
+      </div>
+      <button class="btn-admin" onclick="openAdminModal()">Nuevo Artículo</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY -->
+<section class="legacy" id="legacy">
+  <div class="section-inner">
+    <div class="legacy-grid">
+      <div class="legacy-visual">
+        <svg viewBox="0 0 200 200" width="140" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="white" stroke-width="1" opacity="0.2"/>
+          <text x="100" y="108" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="32" font-weight="700" fill="white" opacity="0.9">CIA</text>
+          <text x="100" y="125" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="8" fill="white" opacity="0.4" letter-spacing="3">SAN ANDREAS</text>
+          <text x="100" y="30" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="7" fill="white" opacity="0.4" letter-spacing="2">★ ★ ★ ★ ★</text>
+        </svg>
+      </div>
+      <div class="legacy-text">
+        <div class="section-tag">Legado</div>
+        <h2><strong>El legado</strong> de la CIA<br>es uno de valentía y sacrificio silencioso</h2>
+        <p>Desde nuestros orígenes hasta hoy, continuamos con las tradiciones de ingenio, valentía y discreción que nos han convertido en la agencia de inteligencia más importante de San Andreas.</p>
+        <p>Proteger nuestro territorio está en el corazón de nuestra misión — pasado, presente y futuro. Lo que hacemos no siempre es visible. Sus efectos sí lo son.</p>
+        <a href="#careers" class="learn-more">Forma parte del legado →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 Central Intelligence Agency – San Andreas<span>|</span>Seoul-RP Server</p>
+    <p>CIA-SA.GOV<span>|</span>CLASSIFIED</p>
+  </div>
+</footer>
+
+<!-- MODAL: Article viewer -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('articleModal')">×</button>
+    <div class="news-tag" id="modal-tag">COMUNICADO</div>
+    <h2 id="modal-title"></h2>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- MODAL: Contact Director -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal" style="max-width:500px;">
+    <button class="modal-close" onclick="closeModal('contactModal')">×</button>
+    <div class="section-tag">Reclutamiento · CIA-SA</div>
+    <h2 style="font-family:'Source Serif 4',serif;font-size:26px;margin-bottom:12px;">Contactar al Director</h2>
+    <p style="font-size:14px;color:#888;margin-bottom:24px;line-height:1.6;">Para postular a la CIA de San Andreas, escribe directamente al Director de la Agencia por Discord. Incluye tu perfil en el servidor y disponibilidad.</p>
+    <div class="contact-block">
+      <div class="cb-icon">💬</div>
+      <div>
+        <h4>Director de la Agencia</h4>
+        <div class="cb-handle">@promaski</div>
+        <p>Envía un mensaje directo indicando que deseas postular a la CIA-SA</p>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;letter-spacing:1px;line-height:1.6;">SERVIDOR: Seoul-RP · PROCESO: Confidencial · RESPUESTA: 24–48h</p>
+  </div>
+</div>
+
+<!-- MODAL: Admin publish -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('adminModal')">×</button>
+    <div class="section-tag">Panel de Control · CIA-SA</div>
+    <h2 style="font-family:'Source Serif 4',serif;font-size:26px;margin-bottom:8px;">Publicar Artículo</h2>
+    <p style="font-size:14px;color:#888;margin-bottom:28px;">Ingresa la contraseña de administrador para publicar en el feed oficial.</p>
+
+    <div id="adminLock">
+      <div class="form-group">
+        <label>Contraseña de Administrador</label>
+        <input type="password" id="adminPass" placeholder="Contraseña..." onkeydown="if(event.key==='Enter')checkAdminPass()" />
+      </div>
+      <button class="btn-submit" onclick="checkAdminPass()">Verificar Acceso</button>
+      <div id="adminError">ACCESO DENEGADO — Contraseña incorrecta.</div>
+    </div>
+
+    <div id="adminForm" style="display:none;">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Título del Artículo</label>
+          <input type="text" id="artTitle" placeholder="Título..." />
+        </div>
+        <div class="form-group">
+          <label>Categoría</label>
+          <select id="artCat">
+            <option>COMUNICADO OFICIAL</option>
+            <option>OPERACIONES</option>
+            <option>INTELIGENCIA</option>
+            <option>ALERTA</option>
+            <option>RECLUTAMIENTO</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Resumen (aparece en la tarjeta)</label>
+        <input type="text" id="artExcerpt" placeholder="Resumen breve..." />
+      </div>
+      <div class="form-group">
+        <label>Contenido Completo</label>
+        <textarea id="artBody" placeholder="Redacta el artículo completo aquí..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="publishArticle()">Publicar Artículo</button>
+      <div id="publishMsg">✓ ARTÍCULO PUBLICADO CORRECTAMENTE</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const articles = [
+    {
+      tag: "COMUNICADO OFICIAL", date: "31 MAR 2025 · CIA-SA",
+      title: "La CIA de San Andreas declara operatividad total en el servidor Seoul-RP",
+      excerpt: "La Agencia Central de Inteligencia ha completado su estructura organizacional y declara plena capacidad operativa. Las tres directivas están activas y coordinadas.",
+      body: "<p>La Agencia Central de Inteligencia de San Andreas ha completado su estructura organizacional y declara plena capacidad operativa a partir de esta fecha.</p><p>Las tres directivas —Directorate of Intelligence, Directorate of Operations y Directorate of Support— están activas y preparadas para operar dentro del servidor Seoul-RP.</p><p>El Director de la Agencia ha emitido directiva de máxima operatividad. Todos los agentes activos deben reportarse a través de la plataforma interna y confirmar disponibilidad para las próximas 72 horas de operación inicial.</p><p>Candidatos interesados en unirse a la agencia pueden contactar directamente al Director vía Discord (@promaski).</p>"
+    },
+    {
+      tag: "OPERACIONES", date: "28 MAR 2025 · DO",
+      title: "Directorate of Operations establece puntos de control en corredores norte",
+      excerpt: "Tres nuevos checkpoints establecidos en rutas estratégicas de Blaine County en respuesta a informes de inteligencia.",
+      body: "<p>El Directorate of Operations ha establecido tres nuevos puntos de revisión estratégicos en los corredores norte de Blaine County, en respuesta a informes de inteligencia sobre tráfico no autorizado en la zona.</p><p>Los checkpoints operarán en turnos rotativos de 24 horas, con presencia mínima de dos unidades por punto. El objetivo es reducir el movimiento de activos no identificados en la región.</p><p>Se instruye a todos los agentes reportar cualquier actividad sospechosa a través de la plataforma interna.</p>"
+    },
+    {
+      tag: "INTELIGENCIA", date: "25 MAR 2025 · DI",
+      title: "DI reporta incremento de actividad no identificada en zonas rurales",
+      excerpt: "Análisis recientes detectan movimiento inusual en Blaine County. Alerta preventiva nivel 2 activada.",
+      body: "<p>El Directorate of Intelligence ha emitido un informe de alerta nivel 2 tras detectar un incremento en el movimiento de activos no identificados en Blaine County durante los últimos siete días.</p><p>Se han activado protocolos de observación pasiva en los sectores GN-01, GN-04 y BS-07.</p><p>El análisis preliminar sugiere posible reorganización de facciones locales. Informe completo esperado en las próximas 48 horas.</p>"
+    }
+  ];
+
+  function openArticle(idx) {
+    const a = articles[idx];
+    document.getElementById('modal-tag').textContent = a.tag;
+    document.getElementById('modal-title').textContent = a.title;
+    document.getElementById('modal-meta').textContent = a.date;
+    document.getElementById('modal-body').innerHTML = a.body;
+    document.getElementById('articleModal').classList.add('active');
+  }
+  function openContactModal() { document.getElementById('contactModal').classList.add('active'); }
+  function openAdminModal() { document.getElementById('adminModal').classList.add('active'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('active'); });
+  });
+
+  function checkAdminPass() {
+    if (document.getElementById('adminPass').value === 'Sky8080') {
+      document.getElementById('adminLock').style.display = 'none';
+      document.getElementById('adminForm').style.display = 'block';
+      document.getElementById('adminError').style.display = 'none';
+    } else {
+      document.getElementById('adminError').style.display = 'block';
+    }
+  }
+
+  function publishArticle() {
+    const title = document.getElementById('artTitle').value.trim();
+    const excerpt = document.getElementById('artExcerpt').value.trim();
+    const body = document.getElementById('artBody').value.trim();
+    const cat = document.getElementById('artCat').value;
+    if (!title || !excerpt || !body) { alert('Completa todos los campos.'); return; }
+
+    const dateStr = new Date().toLocaleDateString('es-ES', {day:'2-digit',month:'short',year:'numeric'}).toUpperCase() + ' · CIA-SA';
+    articles.unshift({ tag: cat, date: dateStr, title, excerpt, body: '<p>' + body.replace(/\n\n/g,'</p><p>').replace(/\n/g,' ') + '</p>' });
+
+    const grid = document.getElementById('newsGrid');
+    grid.querySelectorAll('.news-card').forEach(c => c.remove());
+    articles.slice(0, 3).forEach((a, i) => {
+      const card = document.createElement('div');
+      card.className = 'news-card' + (i === 0 ? ' featured' : ' small');
+      card.onclick = () => openArticle(i);
+      card.innerHTML = `<div class="news-tag">${a.tag}</div><div class="news-date">${a.date}</div><h3>${a.title}</h3><p>${a.excerpt}</p>`;
+      grid.appendChild(card);
+    });
+
+    document.getElementById('publishMsg').style.display = 'block';
+    setTimeout(() => {
+      closeModal('adminModal');
+      ['adminPass','artTitle','artExcerpt','artBody'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('adminLock').style.display = 'block';
+      document.getElementById('adminForm').style.display = 'none';
+      document.getElementById('publishMsg').style.display = 'none';
+    }, 1800);
+  }
+</script>
+</body>
+</html>

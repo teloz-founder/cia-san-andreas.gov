@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIA-SA · Plataforma Interna de Agentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;600;700&family=Source+Sans+3:wght@300;400;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-400: #999;
+    --gray-600: #555;
+    --gray-800: #222;
+    --border: #ccc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--white); color: var(--black); font-size: 15px; line-height: 1.6; }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    flex-direction: column;
+    gap: 0;
+  }
+  .login-box {
+    width: 420px;
+    border: 1px solid #333;
+    background: #0a0a0a;
+    padding: 48px 48px 40px;
+  }
+  .login-seal {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .login-seal svg { opacity: 0.7; }
+  .login-title {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .login-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .login-field {
+    margin-bottom: 16px;
+  }
+  .login-field label {
+    display: block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  .login-field input {
+    width: 100%;
+    background: #111;
+    border: 1px solid #333;
+    color: var(--white);
+    padding: 10px 14px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    letter-spacing: 1px;
+  }
+  .login-field input:focus { border-color: #666; }
+  .login-field input::placeholder { color: #333; }
+  .login-btn {
+    width: 100%;
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 12px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+  .login-btn:hover { opacity: 0.85; }
+  #loginError {
+    display: none;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: #c00;
+    text-align: center;
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+  .login-shake { animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 60%{transform:translateX(8px)} 80%{transform:translateX(-4px)}
+  }
+  .login-footer {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: #333;
+    text-align: center;
+    margin-top: 24px;
+    letter-spacing: 1px;
+  }
+
+  /* ── PLATFORM ── */
+  #platform { display: none; }
+
+  .topbar {
+    background: var(--black);
+    color: var(--white);
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .topbar a { color: var(--white); text-decoration: none; opacity: 0.6; margin-left: 14px; }
+  .topbar a:hover { opacity: 1; }
+  #clock { color: #555; }
+
+  .platform-header {
+    background: var(--white);
+    border-bottom: 3px solid var(--black);
+    padding: 0 24px;
+  }
+  .ph-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+  }
+  .ph-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--black);
+  }
+  .ph-logo h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .ph-logo p {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+  }
+  .ph-nav { display: flex; gap: 0; }
+  .ph-nav a {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    text-decoration: none;
+    border-left: 1px solid var(--gray-200);
+    min-height: 46px;
+    transition: background 0.15s;
+  }
+  .ph-nav a:hover { background: var(--gray-100); }
+  .ph-nav a.active { background: var(--black); color: var(--white); }
+  .logout-btn {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 6px 16px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-left: 12px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+  }
+  .logout-btn:hover { background: var(--gray-100); }
+
+  /* MAIN LAYOUT */
+  .platform-body {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* SIDEBAR */
+  .sidebar {}
+  .sidebar-section { margin-bottom: 32px; }
+  .sidebar-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+  .sidebar-menu { list-style: none; }
+  .sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--black);
+    text-decoration: none;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-menu li a:hover { background: var(--gray-100); border-left-color: var(--gray-400); }
+  .sidebar-menu li a.active { background: var(--black); color: var(--white); border-left-color: var(--black); }
+  .sidebar-icon { font-size: 12px; opacity: 0.6; }
+
+  .sidebar-card {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px;
+    margin-top: 8px;
+  }
+  .sidebar-card h4 {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  .sidebar-card p { font-size: 12px; color: #aaa; line-height: 1.6; }
+  .sc-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 12px;
+  }
+  .sc-stat:last-child { border-bottom: none; }
+  .sc-stat span:first-child { color: #666; font-family: 'Roboto Mono', monospace; font-size: 10px; }
+  .sc-stat span:last-child { color: #ccc; }
+
+  /* CONTENT TABS */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .content-header { margin-bottom: 32px; }
+  .content-tag {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .content-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .content-sub { font-size: 14px; color: var(--gray-600); }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gray-200);
+    margin-bottom: 32px;
+  }
+  .info-card {
+    background: var(--white);
+    padding: 28px 24px;
+  }
+  .info-card h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-card p { font-size: 13px; color: var(--gray-600); line-height: 1.6; margin-bottom: 14px; }
+  .card-meta {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .info-card.dark { background: var(--black); color: var(--white); }
+  .info-card.dark p { color: #aaa; }
+  .info-card.dark .card-meta { color: #555; border-color: #222; }
+
+  /* RESOURCES TABLE */
+  .res-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+    font-size: 13px;
+  }
+  .res-table th {
+    text-align: left;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--black);
+    background: var(--gray-100);
+  }
+  .res-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: middle;
+  }
+  .res-table tr:hover td { background: var(--gray-100); }
+  .res-table a {
+    color: var(--black);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .res-table a:hover { border-color: var(--black); }
+  .badge {
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border: 1px solid var(--gray-400);
+    color: var(--gray-600);
+  }
+  .badge.black { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  /* INTEL FEED */
+  .intel-list { list-style: none; }
+  .intel-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--gray-200);
+    align-items: flex-start;
+  }
+  .intel-date {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 1px;
+    min-width: 80px;
+    padding-top: 4px;
+  }
+  .intel-content h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .intel-content p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+  .intel-tag {
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid #ddd;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+
+  /* DOCS */
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--gray-200);
+  }
+  .doc-card {
+    background: var(--white);
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .doc-card:hover { background: var(--gray-100); }
+  .doc-icon {
+    font-size: 24px;
+    min-width: 36px;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .doc-info h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .doc-info p { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+  .doc-meta {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* ROSTER */
+  .roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .roster-table th {
+    text-align: left;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--black);
+    background: var(--gray-100);
+  }
+  .roster-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: middle;
+  }
+  .roster-table tr:hover td { background: var(--gray-100); }
+  .agent-name { font-weight: 700; font-size: 14px; }
+  .clearance {
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+  .cl-omega { border-color: var(--black); background: var(--black); color: var(--white); }
+  .cl-alpha { border-color: #444; color: #444; }
+  .cl-bravo { border-color: #888; color: #888; }
+  .cl-echo { border-color: #bbb; color: #bbb; }
+  .status-active { color: #111; font-size: 12px; }
+  .status-inactive { color: #aaa; font-size: 12px; }
+
+  /* SECTION panels */
+  .info-panel {
+    background: var(--gray-100);
+    border-left: 4px solid var(--black);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .info-panel h4 {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .info-panel p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+  .section-divider {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 32px 0;
+  }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .alert-banner .alert-tag {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    background: var(--white);
+    color: var(--black);
+    padding: 2px 8px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 60px;
+  }
+  footer p {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .platform-body { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .doc-grid { grid-template-columns: 1fr; }
+    .ph-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-seal">
+      <svg viewBox="0 0 80 80" width="60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="none" stroke="white" stroke-width="1.5" opacity="0.3"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="white" stroke-width="1" opacity="0.2"/>
+        <text x="40" y="46" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="16" font-weight="700" fill="white" opacity="0.7">CIA</text>
+        <text x="40" y="56" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="4.5" fill="white" opacity="0.3" letter-spacing="2">SAN ANDREAS</text>
+      </svg>
+    </div>
+    <div class="login-title">PLATAFORMA INTERNA · ACCESO RESTRINGIDO</div>
+    <div class="login-subtitle">Verificación de Agente</div>
+
+    <div class="login-field">
+      <label>Contraseña de Acceso</label>
+      <input type="password" id="passInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <button class="login-btn" onclick="doLogin()">VERIFICAR IDENTIDAD</button>
+    <div id="loginError">ACCESO DENEGADO — Credenciales incorrectas</div>
+    <div class="login-footer">CIA-SA · CLASSIFIED · Lancaster Project</div>
+  </div>
+</div>
+
+<!-- PLATFORM -->
+<div id="platform">
+
+  <div class="topbar">
+    <div>
+      <span>CIA-SA · PLATAFORMA INTERNA</span>
+      <span style="color:#333;margin:0 8px;">|</span>
+      <span id="clock">--:--:--</span>
+    </div>
+    <div>
+      <a href="#" onclick="switchTab('inicio')">Inicio</a>
+      <a href="#" onclick="switchTab('inteligencia')">Intel</a>
+      <a href="#" onclick="switchTab('documentos')">Docs</a>
+      <a href="index.html">← Sitio Público</a>
+    </div>
+  </div>
+
+  <header class="platform-header">
+    <div class="ph-inner">
+      <div class="ph-logo">
+        <svg viewBox="0 0 60 60" width="52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="none" stroke="#000" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="20" fill="none" stroke="#000" stroke-width="1"/>
+          <text x="30" y="35" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="14" font-weight="700" fill="#000">CIA</text>
+        </svg>
+        <div>
+          <h1>Plataforma de Agentes</h1>
+          <p>Central Intelligence Agency · San Andreas · Clasificado</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;">
+        <nav class="ph-nav">
+          <a href="#" class="active" onclick="switchTab('inicio');this.blur()">Inicio</a>
+          <a href="#" onclick="switchTab('recursos');this.blur()">Recursos</a>
+          <a href="#" onclick="switchTab('inteligencia');this.blur()">Inteligencia</a>
+          <a href="#" onclick="switchTab('documentos');this.blur()">Documentos</a>
+          <a href="#" onclick="switchTab('roster');this.blur()">Roster</a>
+        </nav>
+        <button class="logout-btn" onclick="doLogout()">SALIR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="platform-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Navegación</div>
+        <ul class="sidebar-menu">
+          <li><a href="#" class="active" onclick="switchTab('inicio');setActive(this)">⬛ Inicio</a></li>
+          <li><a href="#" onclick="switchTab('recursos');setActive(this)">◈ Recursos CIA</a></li>
+          <li><a href="#" onclick="switchTab('inteligencia');setActive(this)">◉ Inteligencia</a></li>
+          <li><a href="#" onclick="switchTab('documentos');setActive(this)">▤ Documentos</a></li>
+          <li><a href="#" onclick="switchTab('roster');setActive(this)">◎ Roster</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Accesos Rápidos</div>
+        <ul class="sidebar-menu">
+          <li><a href="https://discord.gg/Ur6p4rus" target="_blank">⌘ Discord Oficial</a></li>
+          <li><a href="https://www.seoul-rp.net/" target="_blank">⌘ Seoul-RP Server</a></li>
+          <li><a href="https://www.cia.gov" target="_blank">⌘ CIA.gov (Ref.)</a></li>
+          <li><a href="index.html">⌘ Sitio Público CIA-SA</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Estado del Sistema</h4>
+        <div class="sc-stat"><span>SERVIDOR</span><span>Seoul-RP ONLINE</span></div>
+        <div class="sc-stat"><span>OPERACIONES</span><span>ACTIVAS</span></div>
+        <div class="sc-stat"><span>ALERTA</span><span>NIVEL 2</span></div>
+        <div class="sc-stat"><span>AGENTES</span><span>OPERATIVOS</span></div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- TAB: INICIO -->
+      <div class="tab-content active" id="tab-inicio">
+        <div class="alert-banner">
+          <span class="alert-tag">ALERTA NIVEL 2</span>
+          <span>Actividad elevada detectada en Blaine County — Todos los agentes en estado de alerta preventiva</span>
+        </div>
+
+        <div class="content-header">
+          <div class="content-tag">Plataforma Interna · Bienvenida</div>
+          <h2 class="content-title">Centro de Operaciones CIA-SA</h2>
+          <p class="content-sub">Acceso restringido. Solo personal autorizado. — Lancaster Project</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="info-card dark">
+            <h3>Lancaster Project</h3>
+            <p>El proyecto que hace posible lo imposible. Coordinación total entre las tres divisiones para garantizar la supremacía de la CIA en San Andreas.</p>
+            <div class="card-meta">CLASIFICADO · NIVEL OMEGA</div>
+          </div>
+          <div class="info-card">
+            <h3>Misión Activa</h3>
+            <p>Vigilancia de corredores norte en Blaine County. SAHP en posición. Operativos civiles desplegados en Sandy Shores.</p>
+            <div class="card-meta">OP-007 · EN CURSO</div>
+          </div>
+          <div class="info-card">
+            <h3>Próxima Reunión</h3>
+            <p>Briefing semanal de divisiones. Todos los líderes de división deben confirmar asistencia vía Discord antes de las operaciones.</p>
+            <div class="card-meta">COORDINACIÓN · PENDIENTE</div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h4>Directiva del Director</h4>
+          <p>Todos los agentes activos deben mantener protocolo de silencio operativo fuera de canales seguros. Las comunicaciones sobre misiones activas deben realizarse exclusivamente a través de los canales cifrados del Discord oficial. Recuerden: lo que ocurre en el campo, queda en el campo.</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="content-tag">Actualizaciones Recientes</div>
+        <ul class="intel-list">
+          <li class="intel-item">
+            <span class="intel-date">31 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">SISTEMA</span>
+              <h4>Plataforma interna activada</h4>
+              <p>El sistema de agentes de la CIA-SA ha sido puesto en línea. Todos los recursos, documentos y herramientas están disponibles desde esta plataforma.</p>
+            </div>
+          </li>
+          <li class="intel-item">
+            <span class="intel-date">28 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">SAHP</span>
+              <h4>Tres nuevos checkpoints en Route 68</h4>
+              <p>La SAHP ha establecido puntos de control en coordinación con el DI. Agentes de SAHP confirmar posiciones en canal #operaciones.</p>
+            </div>
+          </li>
+          <li class="intel-item">
+            <span class="intel-date">25 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">INTELIGENCIA</span>
+              <h4>Alerta nivel 2 activa en Blaine County</h4>
+              <p>El DI ha detectado movimiento inusual. Se solicita a todos los activos civiles reportar observaciones al canal #intel-field.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- TAB: RECURSOS -->
+      <div class="tab-content" id="tab-recursos">
+        <div class="content-header">
+          <div class="content-tag">Biblioteca de Recursos</div>
+          <h2 class="content-title">Recursos y Referencias CIA</h2>
+          <p class="content-sub">Todos los enlaces y materiales de referencia para agentes activos.</p>
+        </div>
+
+        <div class="info-panel">
+          <h4>Nota de Acceso</h4>
+          <p>Los siguientes recursos incluyen tanto materiales internos como referencias externas de la CIA real, útiles para el roleplay y la construcción del lore. Usa los recursos del servidor Seoul-RP para operaciones activas.</p>
+        </div>
+
+        <h3 style="font-family:'Source Serif 4',serif;font-size:20px;margin-bottom:16px;">Servidor & Operaciones</h3>
+        <table class="res-table" style="margin-bottom:40px;">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Descripción</th>
+              <th>Acceso</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://discord.gg/Ur6p4rus" target="_blank">Discord Oficial CIA-SA</a></td>
+              <td>Canal principal de comunicaciones. Operaciones, briefings y coordinación.</td>
+              <td><span class="badge black">TODOS</span></td>
+              <td>✓ Online</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.seoul-rp.net/" target="_blank">Seoul-RP Server</a></td>
+              <td>Portal oficial del servidor de roleplay donde operamos.</td>
+              <td><span class="badge black">TODOS</span></td>
+              <td>✓ Online</td>
+            </tr>
+            <tr>
+              <td><a href="index.html">Sitio Público CIA-SA</a></td>
+              <td>Página pública de la agencia. Reclutamiento y noticias.</td>
+              <td><span class="badge">PÚBLICO</span></td>
+              <td>✓ Online</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:'Source Serif 4',serif;font-size:20px;margin-bottom:16px;">Referencias CIA Real (Lore & Rol)</h3>
+        <table class="res-table" style="margin-bottom:40px;">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cia.gov" target="_blank">CIA.gov</a></td>
+              <td>Sitio oficial de la CIA. Referencia de estructura, historia y operaciones.</td>
+              <td><span class="badge">REFERENCIA</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cia.gov/about/organization/" target="_blank">Estructura CIA</a></td>
+              <td>Organigrama y directorate structure oficial de la CIA.</td>
+              <td><span class="badge">LORE</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cia.gov/resources/csi/" target="_blank">Centro de Estudios de Inteligencia</a></td>
+              <td>Publicaciones académicas sobre inteligencia y operaciones encubiertas.</td>
+              <td><span class="badge">LORE</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cia.gov/stories/" target="_blank">The Langley Files / Historias</a></td>
+              <td>Casos históricos y relatos operativos. Útil para construcción de rol.</td>
+              <td><span class="badge">ROL</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cia.gov/careers/" target="_blank">Estructura de Careers CIA</a></td>
+              <td>Referencia de divisiones y roles para adaptar al universo de SA.</td>
+              <td><span class="badge">REFERENCIA</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:'Source Serif 4',serif;font-size:20px;margin-bottom:16px;">Protocolos Operativos CIA-SA</h3>
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>Protocolo</th>
+              <th>Descripción</th>
+              <th>Clearance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PROTOCOLO SILENCIO</td>
+              <td>Comunicaciones mínimas fuera de canales seguros durante operaciones activas.</td>
+              <td><span class="badge">ECHO+</span></td>
+            </tr>
+            <tr>
+              <td>PROTOCOLO SOMBRA</td>
+              <td>Operaciones encubiertas sin confirmación de identidad en campo.</td>
+              <td><span class="badge">BRAVO+</span></td>
+            </tr>
+            <tr>
+              <td>PROTOCOLO RUTA 68</td>
+              <td>Procedimiento estándar de control en carreteras para agentes SAHP.</td>
+              <td><span class="badge">ECHO+</span></td>
+            </tr>
+            <tr>
+              <td>PROTOCOLO LANCASTER</td>
+              <td>Coordinación máxima entre las tres divisiones. Activación solo en emergencia.</td>
+              <td><span class="badge black">OMEGA</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB: INTELIGENCIA -->
+      <div class="tab-content" id="tab-inteligencia">
+        <div class="content-header">
+          <div class="content-tag">Directorate of Intelligence · Field Reports</div>
+          <h2 class="content-title">Feed de Inteligencia</h2>
+          <p class="content-sub">Reportes de campo, análisis de amenazas y actualizaciones operativas.</p>
+        </div>
+
+        <div class="alert-banner">
+          <span class="alert-tag">ALERTA ACTIVA</span>
+          <span>Zona Blaine County · Monitoreo preventivo · Activar protocolo de observación</span>
+        </div>
+
+        <ul class="intel-list">
+          <li class="intel-item">
+            <span class="intel-date">31 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">ALERTA · NIVEL 2</span>
+              <h4>Movimiento no identificado en Sandy Shores — Sector GN-01</h4>
+              <p>Activos de la División Civil reportan presencia de vehículos sin matrícula en la zona de Sandy Shores Airfield. Posible tráfico de activos externos al servidor. División SAHP notificada. Se mantiene observación pasiva hasta nueva orden.</p>
+            </div>
+          </li>
+          <li class="intel-item">
+            <span class="intel-date">29 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">CAMPO · SAHP</span>
+              <h4>Checkpoint Route 68-N — Sin incidentes relevantes</h4>
+              <p>El punto de control norte en Route 68 operó sin incidentes durante el turno nocturno. Dos vehículos inspeccionados, sin hallazgos. Rotación de unidades completada según protocolo.</p>
+            </div>
+          </li>
+          <li class="intel-item">
+            <span class="intel-date">27 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">ANÁLISIS · DI</span>
+              <h4>Evaluación de facciones activas en LS — Resumen mensual</h4>
+              <p>El DI ha completado el análisis mensual de facciones activas en Los Santos. Se identifican 3 grupos de interés con posible expansión hacia zonas de influencia CIA-SA. Informe completo disponible bajo solicitud con clearance ALPHA o superior.</p>
+            </div>
+          </li>
+          <li class="intel-item">
+            <span class="intel-date">24 MAR<br>2025</span>
+            <div class="intel-content">
+              <span class="intel-tag">OPERACIONES · CIVILES</span>
+              <h4>Red civil Paleto Bay activada — Fuentes confiables establecidas</h4>
+              <p>La División de Operaciones Civiles ha confirmado el establecimiento de una red de fuentes en la zona de Paleto Bay. Tres activos integrados. Primera transmisión de inteligencia esperada en próximas 48h.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- TAB: DOCUMENTOS -->
+      <div class="tab-content" id="tab-documentos">
+        <div class="content-header">
+          <div class="content-tag">Biblioteca Clasificada · CIA-SA</div>
+          <h2 class="content-title">Documentos Internos</h2>
+          <p class="content-sub">Manuales, directrices operativas y materiales clasificados.</p>
+        </div>
+
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="doc-icon">📋</div>
+            <div class="doc-info">
+              <h4>Manual del Agente CIA-SA</h4>
+              <p>Guía completa de procedimientos, protocolos de comunicación y estructura jerárquica de la agencia en el servidor Seoul-RP.</p>
+              <div class="doc-meta">CLEARANCE: ECHO | VER. 1.2 | MAR 2025</div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon">🗺️</div>
+            <div class="doc-info">
+              <h4>Mapa Operativo de San Andreas</h4>
+              <p>Zonas de patrulla, puntos de control SAHP, áreas de influencia por división y sectores de alta prioridad de inteligencia.</p>
+              <div class="doc-meta">CLEARANCE: BRAVO | VER. 2.0 | MAR 2025</div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon">⚖️</div>
+            <div class="doc-info">
+              <h4>Código de Conducta Operativa</h4>
+              <p>Normas de comportamiento en rol, protocolos de comunicación, límites de acción y consecuencias de infracciones al código.</p>
+              <div class="doc-meta">CLEARANCE: ECHO | VER. 1.0 | MAR 2025</div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon">🔐</div>
+            <div class="doc-info">
+              <h4>Protocolos Operativos Clasificados</h4>
+              <p>Protocolos SILENCIO, SOMBRA, RUTA 68 y LANCASTER. Procedimientos para situaciones de emergencia y operaciones especiales.</p>
+              <div class="doc-meta">CLEARANCE: ALPHA | VER. 1.1 | MAR 2025</div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon">🎖️</div>
+            <div class="doc-info">
+              <h4>Estructura de Clearance y Rangos</h4>
+              <p>Sistema de niveles de autorización: OMEGA, ALPHA, BRAVO, CHARLIE, ECHO. Responsabilidades y privilegios por nivel.</p>
+              <div class="doc-meta">CLEARANCE: ECHO | VER. 1.0 | MAR 2025</div>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon">📡</div>
+            <div class="doc-info">
+              <h4>Canales de Comunicación Seguros</h4>
+              <p>Lista de canales Discord, códigos de comunicación en-rol, señales de reconocimiento y protocolos de contacto entre divisiones.</p>
+              <div class="doc-meta">CLEARANCE: BRAVO | VER. 1.3 | MAR 2025</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="info-panel">
+          <h4>Acceso a Documentos Clasificados</h4>
+          <p>Los documentos con clearance ALPHA y OMEGA solo son accesibles en persona con el Director o a través del canal #documentos-clasificados del Discord. Solicita acceso a tu superior de división.</p>
+        </div>
+      </div>
+
+      <!-- TAB: ROSTER -->
+      <div class="tab-content" id="tab-roster">
+        <div class="content-header">
+          <div class="content-tag">Personal Activo · CIA-SA</div>
+          <h2 class="content-title">Roster de Agentes</h2>
+          <p class="content-sub">Directorio de agentes activos, divisiones y nivel de clearance.</p>
+        </div>
+
+        <div class="cards-grid" style="margin-bottom:32px;">
+          <div class="info-card dark">
+            <h3>Nivel OMEGA</h3>
+            <p>Director y subdirectores. Máxima autoridad operativa. Acceso a todos los protocolos y documentos.</p>
+            <div class="card-meta">MÁXIMA AUTORIZACIÓN</div>
+          </div>
+          <div class="info-card">
+            <h3>Nivel ALPHA / BRAVO</h3>
+            <p>Jefes de división y agentes senior. Autorización para liderar operaciones y gestionar activos de campo.</p>
+            <div class="card-meta">AUTORIZACIÓN ALTA</div>
+          </div>
+          <div class="info-card">
+            <h3>Nivel CHARLIE / ECHO</h3>
+            <p>Agentes estándar y en período de prueba. Operaciones de campo bajo supervisión de niveles superiores.</p>
+            <div class="card-meta">AUTORIZACIÓN ESTÁNDAR</div>
+          </div>
+        </div>
+
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>Agente</th>
+              <th>División</th>
+              <th>Clearance</th>
+              <th>Especialidad</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="agent-name">Director [Lancaster]</div><div style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;">CIA-001</div></td>
+              <td>Directorio Central</td>
+              <td><span class="clearance cl-omega">OMEGA</span></td>
+              <td>Dirección Estratégica</td>
+              <td><span class="status-active">● ACTIVO</span></td>
+            </tr>
+            <tr>
+              <td><div class="agent-name">Jefe DI [Por asignar]</div><div style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;">CIA-002</div></td>
+              <td>Inteligencia Central</td>
+              <td><span class="clearance cl-alpha">ALPHA</span></td>
+              <td>Análisis & HUMINT</td>
+              <td><span class="status-inactive">○ PENDIENTE</span></td>
+            </tr>
+            <tr>
+              <td><div class="agent-name">Jefe SAHP [Por asignar]</div><div style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;">CIA-003</div></td>
+              <td>SAHP – Control de Rutas</td>
+              <td><span class="clearance cl-alpha">ALPHA</span></td>
+              <td>Operaciones de Campo</td>
+              <td><span class="status-inactive">○ PENDIENTE</span></td>
+            </tr>
+            <tr>
+              <td><div class="agent-name">Coord. Civil [Por asignar]</div><div style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;">CIA-004</div></td>
+              <td>Operaciones Civiles</td>
+              <td><span class="clearance cl-bravo">BRAVO</span></td>
+              <td>OSINT & Infiltración</td>
+              <td><span class="status-inactive">○ PENDIENTE</span></td>
+            </tr>
+            <tr>
+              <td><div class="agent-name">Agente [Reclutamiento abierto]</div><div style="font-size:11px;color:#aaa;font-family:'Roboto Mono',monospace;">CIA-005+</div></td>
+              <td>A determinar</td>
+              <td><span class="clearance cl-echo">ECHO</span></td>
+              <td>A determinar</td>
+              <td><span class="status-inactive">○ POSTULAR</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="section-divider"></div>
+        <div style="text-align:center;padding:20px 0;">
+          <a href="https://discord.gg/Ur6p4rus" target="_blank" style="display:inline-block;background:var(--black);color:var(--white);padding:12px 32px;font-weight:700;font-size:13px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;">Unirte al Roster → Discord</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 Central Intelligence Agency – San Andreas · Plataforma Interna · CLASIFICADO · Lancaster Project</p>
+  </footer>
+
+</div>
+
+<script>
+  // LOGIN
+  function doLogin() {
+    const pass = document.getElementById('passInput').value;
+    if (pass === 'Sky8080') {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('platform').style.display = 'block';
+      startClock();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      const box = document.querySelector('.login-box');
+      box.classList.remove('login-shake');
+      void box.offsetWidth;
+      box.classList.add('login-shake');
+      document.getElementById('passInput').value = '';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('platform').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('passInput').value = '';
+  }
+
+  // CLOCK
+  function startClock() {
+    const el = document.getElementById('clock');
+    setInterval(() => {
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('es-ES') + ' · CIA-SA SECURE';
+    }, 1000);
+  }
+
+  // TABS
+  function switchTab(name) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+
+    document.querySelectorAll('.ph-nav a').forEach(a => a.classList.remove('active'));
+    const map = { inicio: 0, recursos: 1, inteligencia: 2, documentos: 3, roster: 4 };
+    const links = document.querySelectorAll('.ph-nav a');
+    if (links[map[name]]) links[map[name]].classList.add('active');
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    return false;
+  }
+
+  // Enter on login
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('passInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+  });
+</script>
+
+</body>
+</html>
