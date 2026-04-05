@@ -74,17 +74,72 @@ nav {
 .section-tag { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
 .section-title { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 4vw, 42px); font-weight: 500; letter-spacing: 2px; text-transform: uppercase; line-height: 1.1; margin-bottom: 24px; }
 
-/* MISSION */
+/* MISSION (IC) */
 .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .mission-img img { width: 100%; max-width: 360px; filter: grayscale(1) brightness(0.75) contrast(1.2); display: block; }
 .mission-text p { font-size: 15px; color: rgba(245,245,240,0.65); line-height: 1.85; margin-bottom: 18px; }
 
-/* DIVISIONS */
-.divisions-wrap { border-top: 1px solid var(--border); margin-top: 16px; }
-.division-item { display: grid; grid-template-columns: 70px 1fr; gap: 28px; align-items: start; padding: 36px 0; border-bottom: 1px solid var(--border); }
-.division-num { font-family: 'Oswald', sans-serif; font-size: 38px; font-weight: 600; color: rgba(255,255,255,0.08); line-height: 1; padding-top: 2px; }
-.division-content h3 { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-.division-content p { font-size: 14px; color: rgba(245,245,240,0.55); line-height: 1.75; }
+/* IC BADGE */
+.ic-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(245,245,240,0.45); margin-bottom: 14px;
+}
+.ic-badge::before {
+  content: ''; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: rgba(245,245,240,0.3);
+}
+
+/* IC section border */
+.section-ic {
+  border-left: 2px solid rgba(255,255,255,0.12);
+  padding-left: 0;
+}
+
+/* OOC SECTION */
+.ooc-section {
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,0.018);
+  position: relative;
+}
+.ooc-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.15) 0px,
+    rgba(255,255,255,0.15) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+.ooc-label-bar {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 48px;
+  display: flex; align-items: center; gap: 14px;
+}
+.ooc-label-bar .ooc-tag {
+  font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.ooc-label-bar .ooc-dash {
+  flex: 1; height: 1px; background: repeating-linear-gradient(
+    90deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 4px, transparent 4px, transparent 10px
+  );
+}
+.ooc-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(245,245,240,0.35); margin-bottom: 14px;
+}
+.ooc-badge::before {
+  content: ''; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+}
 
 /* JOIN */
 .join-wrap { background: rgba(255,255,255,0.025); border: 1px solid var(--border); padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
@@ -112,6 +167,7 @@ footer p { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2
   nav { padding: 0 20px; }
   .nav-links { display: none; }
   .section-wrap { padding: 60px 20px; }
+  .ooc-label-bar { padding: 14px 20px; }
   .mission-grid, .join-wrap { grid-template-columns: 1fr; gap: 36px; }
   .join-right { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 40px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -125,12 +181,11 @@ footer p { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <img src="https://chatgpt.com/s/m_69d1a4c9982c81918ce5ec8fcae8eb3d" alt="CIA" />
+    <img src="https://media.discordapp.net/attachments/1490112329008943276/1490112329369780356/cia_mundo_hispano.png?ex=69d2dec0&is=69d18d40&hm=6fbf2c0cc36fd5f647fa50f7dd8c8706abdad2f292efebb4fe4f918ae36cb11c&=&format=webp&quality=lossless&width=648&height=648" alt="CIA" />
     <span>CIA – San Andreas</span>
   </div>
   <ul class="nav-links">
     <li><a href="#mision">Misión</a></li>
-    <li><a href="#divisiones">Divisiones</a></li>
     <li><a href="#ingreso">Unirse</a></li>
   </ul>
 </nav>
@@ -138,7 +193,7 @@ footer p { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2
 <!-- HERO -->
 <div class="hero">
   <div class="hero-content">
-    <img class="hero-seal" src="https://chatgpt.com/s/m_69d1a4c9982c81918ce5ec8fcae8eb3d" alt="Sello CIA SA" />
+    <img class="hero-seal" src="https://media.discordapp.net/attachments/1490112329008943276/1490112329369780356/cia_mundo_hispano.png?ex=69d2dec0&is=69d18d40&hm=6fbf2c0cc36fd5f647fa50f7dd8c8706abdad2f292efebb4fe4f918ae36cb11c&=&format=webp&quality=lossless&width=648&height=648" alt="Sello CIA SA" />
     <div class="hero-eyebrow">Mundo Hispano RP · San Andreas</div>
     <h1>CIA</h1>
     <div class="hero-sub">San Andreas</div>
@@ -159,83 +214,71 @@ footer p { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 2
   <div class="stat"><span class="stat-num">∞</span><span class="stat-lbl">Compromiso con SA</span></div>
 </div>
 
-<!-- MISIÓN -->
-<div class="section-wrap" id="mision">
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- IC – CONTENIDO DENTRO DE ROL                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<div class="section-wrap section-ic" id="mision">
   <div class="mission-grid">
     <div class="mission-img">
       <img src="https://media.discordapp.net/attachments/1490112329008943276/1490112329369780356/cia_mundo_hispano.png?ex=69d2dec0&is=69d18d40&hm=6fbf2c0cc36fd5f647fa50f7dd8c8706abdad2f292efebb4fe4f918ae36cb11c&=&format=webp&quality=lossless&width=648&height=648" alt="CIA SA" />
     </div>
     <div class="mission-text">
-      <div class="section-tag">Nuestra Agencia</div>
-      <h2 class="section-title">Protegemos San Andreas desde las sombras</h2>
-      <p>La CIA de San Andreas recopila y analiza inteligencia, coordina operaciones encubiertas y asesora directamente a los líderes del Estado para mantener la seguridad nacional del territorio.</p>
-      <p>Nuestras acciones no siempre son visibles. Sus efectos sí lo son. Operamos con discreción absoluta dentro del servidor Mundo Hispano RP.</p>
-      <p>Desde 1947, somos la agencia de inteligencia más importante de San Andreas.</p>
+      <div class="ic-badge">Contenido en rol</div>
+      <div class="section-tag">Historia &amp; Misión Institucional</div>
+      <h2 class="section-title">Protegemos San Andreas<br>desde las sombras</h2>
+      <p>La Central Intelligence Agency de San Andreas fue establecida en 1947 por mandato del Gobierno Federal del Estado, con el objetivo de centralizar y coordinar las funciones de inteligencia dispersas entre distintos organismos estatales.</p>
+      <p>Su mandato fundacional le asigna tres responsabilidades primarias: la recopilación y análisis de inteligencia exterior e interior, el asesoramiento directo a los más altos niveles del Gobierno del Estado, y la ejecución de operaciones encubiertas sancionadas por el Ejecutivo.</p>
+      <p>A lo largo de su historia, la Agencia ha operado de forma discreta pero determinante en los principales eventos que han dado forma a San Andreas tal como se conoce hoy. Sus archivos permanecen clasificados; sus operaciones, en su mayoría, desconocidas para el público general. Sus efectos, sin embargo, son innegables.</p>
+      <p>La CIA de San Andreas no responde a intereses particulares ni a facciones. Responde al Estado. Su única lealtad es la seguridad y estabilidad del territorio.</p>
     </div>
   </div>
 </div>
 
-<!-- DIVISIONES -->
-<div class="section-wrap" id="divisiones" style="padding-top:0;">
-  <div class="section-tag">Estructura</div>
-  <h2 class="section-title">Divisiones de la Agencia</h2>
-  <div class="divisions-wrap">
-    <div class="division-item">
-      <div class="division-num">01</div>
-      <div class="division-content">
-        <h3>Directorate of Intelligence</h3>
-        <p>Núcleo analítico. Recopilamos inteligencia sobre organizaciones, facciones y movimientos de poder. Operaciones de infiltración, contrainteligencia y relaciones directas con el Gobierno del Estado.</p>
-      </div>
-    </div>
-    <div class="division-item">
-      <div class="division-num">02</div>
-      <div class="division-content">
-        <h3>Directorate of Operations</h3>
-        <p>Brazo operativo en campo. Control de rutas estratégicas, checkpoints, respuesta táctica y coordinación con autoridades locales. Presencia física y poder de disuasión.</p>
-      </div>
-    </div>
-    <div class="division-item">
-      <div class="division-num">03</div>
-      <div class="division-content">
-        <h3>Directorate of Support</h3>
-        <p>Operaciones no convencionales, logística encubierta e inteligencia de fuentes abiertas. Redes de información civil y activos en zonas donde la presencia directa no es viable.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- OOC – CONTENIDO FUERA DE ROL                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
 
-<!-- INGRESO -->
-<div class="section-wrap" id="ingreso" style="padding-top:0; padding-bottom:100px;">
-  <div class="section-tag">Reclutamiento</div>
-  <h2 class="section-title">Una carrera diferente<br>a cualquier otra</h2>
-  <div class="join-wrap">
-    <div class="join-left">
-      <p style="font-size:15px;color:rgba(245,245,240,0.75);margin-bottom:24px;">Buscamos personas con determinación, discreción y compromiso real. Si tienes lo necesario, la Agencia tiene un lugar para ti.</p>
-      <div class="section-tag">Requisitos</div>
-      <ul class="req-list">
-        <li><span class="req-n">01</span>Miembro activo de Mundo Hispano RP</li>
-        <li><span class="req-n">02</span>Conocimiento del lore de San Andreas</li>
-        <li><span class="req-n">03</span>Disponibilidad para operaciones coordinadas</li>
-        <li><span class="req-n">04</span>Capacidad de mantener confidencialidad</li>
-        <li><span class="req-n">05</span>Trabajo en equipo y comunicación efectiva</li>
-        <li><span class="req-n">06</span>Sin antecedentes de incumplimiento de rol</li>
-      </ul>
-    </div>
-    <div class="join-right">
-      <div class="section-tag">Contacto directo</div>
-      <div class="contact-box">
-        <div class="cb-label">Director de la Agencia</div>
-        <div class="cb-handle">pr3ssx333</div>
-        <div class="cb-note">Escribe indicando que deseas postular a la CIA-SA</div>
+<div class="ooc-section" id="ingreso">
+  <div class="ooc-label-bar">
+    <span class="ooc-tag">OOC — Fuera de rol</span>
+    <div class="ooc-dash"></div>
+    <span class="ooc-tag">Reclutamiento real · Mundo Hispano RP</span>
+  </div>
+
+  <div class="section-wrap" style="padding-top: 72px; padding-bottom: 100px;">
+    <div class="ooc-badge">Información fuera de rol</div>
+    <div class="section-tag">Reclutamiento</div>
+    <h2 class="section-title">Una carrera diferente<br>a cualquier otra</h2>
+    <div class="join-wrap">
+      <div class="join-left">
+        <p style="font-size:15px;color:rgba(245,245,240,0.75);margin-bottom:24px;">Buscamos personas con determinación, discreción y compromiso real. Si tienes lo necesario, la Agencia tiene un lugar para ti.</p>
+        <div class="section-tag">Requisitos</div>
+        <ul class="req-list">
+          <li><span class="req-n">01</span>Miembro activo de Mundo Hispano RP</li>
+          <li><span class="req-n">02</span>Conocimiento del lore de San Andreas</li>
+          <li><span class="req-n">03</span>Disponibilidad para operaciones coordinadas</li>
+          <li><span class="req-n">04</span>Capacidad de mantener confidencialidad</li>
+          <li><span class="req-n">05</span>Trabajo en equipo y comunicación efectiva</li>
+          <li><span class="req-n">06</span>Sin antecedentes de incumplimiento de rol</li>
+        </ul>
       </div>
-      <div class="section-tag" style="margin-top:4px;">Proceso de Ingreso</div>
-      <ul class="process-steps">
-        <li><span class="step-n">01.</span>Contactar al Director de la Agencia</li>
-        <li><span class="step-n">02.</span>Revisión de perfil por el Directorio</li>
-        <li><span class="step-n">03.</span>Entrevista de orientación</li>
-        <li><span class="step-n">04.</span>Período de prueba de 72 horas</li>
-        <li><span class="step-n">05.</span>Asignación de división y clearance</li>
-      </ul>
+      <div class="join-right">
+        <div class="section-tag">Contacto directo</div>
+        <div class="contact-box">
+          <div class="cb-label">Director de la Agencia</div>
+          <div class="cb-handle">pr3ssx333</div>
+          <div class="cb-note">Escribe indicando que deseas postular a la CIA-SA</div>
+        </div>
+        <div class="section-tag" style="margin-top:4px;">Proceso de Ingreso</div>
+        <ul class="process-steps">
+          <li><span class="step-n">01.</span>Contactar al Director de la Agencia</li>
+          <li><span class="step-n">02.</span>Revisión de perfil por el Directorio</li>
+          <li><span class="step-n">03.</span>Entrevista de orientación</li>
+          <li><span class="step-n">04.</span>Período de prueba de 72 horas</li>
+          <li><span class="step-n">05.</span>Asignación de división y clearance</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
